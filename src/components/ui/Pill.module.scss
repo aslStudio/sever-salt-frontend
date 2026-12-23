@@ -1,0 +1,97 @@
+.pill {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @include mobile {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}
+
+.outline {
+  box-shadow: inset 0 0 0 1px rgba($fg, 0.28);
+  @include hover {
+    box-shadow: inset 0 0 0 1px rgba($fg, 0.7);
+  }
+}
+
+.sky {
+  background: $sky;
+  color: $ink-2;
+  @include hover {
+    background: #c3e2f5;
+  }
+}
+
+.sea {
+  background: $sea;
+  color: #fff;
+  @include hover {
+    background: #3a8cc5;
+  }
+}
+
+.dark {
+  background: $ink-2;
+  color: $fg;
+  @include hover {
+    background: $sea;
+  }
+}
+
+.glass {
+  background: rgba($fg, 0.12);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba($fg, 0.28);
+}
+
+.icon {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+
+  @include mobile {
+    width: 40px;
+    padding: 0;
+  }
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: $sky;
+  color: $ink-2;
+  font-size: 11px;
+  font-weight: 700;
+}

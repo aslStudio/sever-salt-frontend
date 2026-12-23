@@ -1,0 +1,124 @@
+@use '@/styles/keyframes';
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+.card {
+  position: relative;
+  height: 520px;
+  padding: 30px;
+  border-radius: 28px;
+  overflow: hidden;
+  color: $fg;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  @include card-in;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s $ease-out;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba($ink, 0) 25%, rgba($ink, 0.7) 62%, rgba($ink, 0.95) 100%);
+  }
+
+  > *:not(img) {
+    position: relative;
+    z-index: 2;
+  }
+
+  h3 {
+    font-weight: 500;
+    font-size: 30px;
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba($fg, 0.72);
+    margin-bottom: 22px;
+    max-width: 320px;
+  }
+
+  > span:last-child {
+    align-self: flex-start;
+  }
+
+  @include hover {
+    img {
+      transform: scale(1.06);
+    }
+  }
+
+  @include mobile {
+    height: 250px;
+    padding: 22px;
+    border-radius: 22px;
+
+    h3 {
+      font-size: 24px;
+    }
+
+    p {
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+  }
+}
+
+.card > .no {
+  position: absolute;
+  top: 26px;
+  left: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  color: $sky;
+
+  @include mobile {
+    top: 20px;
+    left: 22px;
+  }
+}
+
+.note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding: 22px 28px;
+  border-radius: 22px;
+  background: $paper;
+  font-size: 15px;
+
+  b {
+    font-weight: 600;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    font-size: 14px;
+  }
+}

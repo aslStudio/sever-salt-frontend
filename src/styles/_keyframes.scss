@@ -1,0 +1,28 @@
+// Общие keyframes. Подключаются в модуль через @use: CSS-модули локализуют имена
+// анимаций, поэтому keyframes должны лежать в том же файле, что и правило.
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+}

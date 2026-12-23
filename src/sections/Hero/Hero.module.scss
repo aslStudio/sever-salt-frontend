@@ -1,0 +1,486 @@
+@use '@/styles/keyframes';
+
+// Все задержки первого экрана считаются от момента, когда уезжает сплэш.
+// На корне .app.noIntro переменная --intro обнуляется.
+$i: var(--intro, #{$intro});
+
+.hero {
+  position: relative;
+  height: 960px;
+  background: $ink;
+  overflow: hidden;
+
+  @include mobile {
+    height: auto;
+    min-height: 100svh;
+    padding-bottom: 80px;
+  }
+}
+
+// Фото с кристаллами
+.photo {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 960px;
+  height: 960px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0, #000 30%);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(0deg, $ink 0%, rgba($ink, 0.82) 22%, rgba($ink, 0) 48%),
+      linear-gradient(180deg, rgba($ink, 0.6) 0%, rgba($ink, 0) 20%);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    animation: photo-parallax linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 960px;
+  }
+
+  @include mobile {
+    left: 0;
+    right: 0;
+    width: auto;
+    top: 60px;
+    height: 420px;
+    mask-image: linear-gradient(180deg, #000 70%, transparent);
+
+    &::after {
+      background: linear-gradient(
+        180deg,
+        rgba($ink, 0.5),
+        rgba($ink, 0) 30%,
+        rgba($ink, 0) 60%,
+        rgba($ink, 0.85) 100%
+      );
+    }
+  }
+}
+
+@keyframes photo-parallax {
+  to {
+    transform: translateY(160px);
+  }
+}
+
+.kenBurns {
+  position: absolute;
+  inset: 0;
+  animation: ken-burns 24s ease-in-out infinite alternate;
+  transform-origin: 70% 40%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    opacity: 0;
+    animation: fade-in 1.6s ease calc(#{$i} + 0.1s) forwards;
+  }
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12) translate(-14px, 10px);
+  }
+}
+
+.sweep {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(105deg, transparent 40%, rgba($sky, 0.16) 50%, transparent 60%);
+  transform: translateX(-60%);
+  mix-blend-mode: screen;
+  animation: sweep 7s ease-in-out calc(#{$i} + 0.8s) infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-60%);
+  }
+  45%,
+  100% {
+    transform: translateX(60%);
+  }
+}
+
+.glint {
+  position: absolute;
+  width: var(--s, 14px);
+  height: var(--s, 14px);
+  margin: calc(var(--s, 14px) / -2) 0 0 calc(var(--s, 14px) / -2);
+  opacity: 0;
+  animation: twinkle 3.6s ease-in-out infinite;
+  animation-delay: var(--gd, 0s);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    margin-left: -0.75px;
+    background: linear-gradient(transparent, #fff, transparent);
+  }
+
+  &::after {
+    transform: rotate(90deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+.appear {
+  opacity: 0;
+  transform: translateY(26px);
+  animation: reveal 1s $ease-out forwards;
+  animation-delay: calc(#{$i} + var(--d, 0.6s));
+}
+
+// Текстовый блок
+.text {
+  position: absolute;
+  left: 40px;
+  top: 150px;
+  z-index: 6;
+  width: 560px;
+
+  h1 {
+    font-weight: 500;
+    font-size: 56px;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    margin: 22px 0;
+
+    em {
+      font-style: normal;
+      color: $sky;
+    }
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba($fg, 0.66);
+    margin: 0 0 32px;
+    max-width: 430px;
+  }
+
+  @include mobile {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin: 0 16px;
+    padding-top: 520px;
+
+    h1 {
+      font-size: 34px;
+      margin: 14px 0;
+    }
+
+    p {
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+  }
+}
+
+.mono {
+  @include mono;
+  color: $sky;
+
+  @include mobile {
+    font-size: 10px;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+
+  & > a {
+    height: 56px;
+    padding: 0 30px;
+    font-size: 15px;
+
+    @include mobile {
+      flex: 1;
+      justify-content: center;
+      height: 52px;
+      font-size: 14px;
+      padding: 0 10px;
+    }
+  }
+}
+
+.stats {
+  display: flex;
+  margin-top: 36px;
+  border-top: 1px solid rgba($fg, 0.14);
+  max-width: 480px;
+
+  div {
+    flex: 1;
+    padding: 18px 0 0;
+  }
+
+  div + div {
+    padding-left: 22px;
+    border-left: 1px solid rgba($fg, 0.14);
+  }
+
+  b {
+    display: block;
+    font-weight: 500;
+    font-size: 30px;
+    letter-spacing: -0.03em;
+  }
+
+  span {
+    font-size: 12px;
+    color: $muted;
+  }
+
+  @include mobile {
+    margin-top: 26px;
+
+    b {
+      font-size: 22px;
+    }
+
+    span {
+      font-size: 11px;
+    }
+  }
+}
+
+// Выноска «Fleur de Sel»
+.callout {
+  position: absolute;
+  z-index: 6;
+  left: calc(100% - 430px);
+  top: 300px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fade-in 0.8s ease forwards;
+  animation-delay: calc(#{$i} + var(--d));
+
+  p {
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgba($fg, 0.75);
+    max-width: 200px;
+  }
+
+  b {
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+    color: $fg;
+  }
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 5px rgba($sky, 0.18),
+    0 0 18px rgba($sky, 0.8);
+  flex: none;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow:
+      0 0 0 9px rgba($sky, 0.08),
+      0 0 24px rgba($sky, 0.9);
+  }
+}
+
+.line {
+  height: 1px;
+  width: 60px;
+  background: rgba($fg, 0.45);
+}
+
+// Вращающаяся печать
+.seal {
+  position: absolute;
+  right: 40px;
+  top: 150px;
+  z-index: 6;
+  width: 116px;
+  height: 116px;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    animation: spin 22s linear infinite;
+  }
+
+  text {
+    font-size: 9.4px;
+    letter-spacing: 0.24em;
+    fill: rgba($fg, 0.8);
+    font-weight: 600;
+    font-family: $font-base;
+  }
+
+  img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 60px;
+    height: 60px;
+    margin: -30px 0 0 -30px;
+    border-radius: 50%;
+    filter: grayscale(1) contrast(1.1);
+  }
+
+  @include mobile {
+    right: 14px;
+    top: 84px;
+    width: 84px;
+    height: 84px;
+
+    img {
+      width: 42px;
+      height: 42px;
+      margin: -21px 0 0 -21px;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.socials {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  margin-top: -68px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  a {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 0 0 1px rgba($fg, 0.25);
+    transition:
+      background 0.3s,
+      color 0.3s;
+
+    @include hover {
+      background: $sky;
+      color: $ink-2;
+    }
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+// Слово «СЕВЕР» с текстурой моря внутри букв
+.word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  font-family: $font-display;
+  font-weight: 600;
+  font-size: min(224px, 15.5vw);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  --bg: 4.02em;
+
+  @supports (animation-timeline: scroll()) {
+    animation: word-parallax linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 960px;
+  }
+
+  span {
+    display: block;
+    background-image: var(--texture);
+    background-size: var(--bg);
+    --x: calc(var(--i) * -0.818em);
+    background-position: var(--x) 40%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    opacity: 0;
+    transform: translateY(90px);
+    animation:
+      word-in 1.2s $ease-out forwards,
+      pan 30s linear infinite;
+    animation-delay: calc(#{$i} + 0.3s + var(--i) * 0.08s), 0s;
+  }
+
+  @include mobile {
+    bottom: auto;
+    top: 408px;
+    font-size: min(78px, 20vw);
+    --bg: 5.38em;
+  }
+}
+
+@keyframes word-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pan {
+  to {
+    background-position: calc(var(--x) - var(--bg)) 40%;
+  }
+}
+
+@keyframes word-parallax {
+  to {
+    transform: translateY(-120px);
+    letter-spacing: 0.04em;
+  }
+}

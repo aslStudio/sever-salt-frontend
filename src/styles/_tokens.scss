@@ -1,0 +1,63 @@
+// Палитра «Море»
+$ink: #0a1117;
+$ink-2: #0b141a;
+$fg: #f2f6f8;
+$sky: #a8d3ee;
+$sea: #2f7bb0;
+$mist: #e9eff2;
+$paper: #f6f9fa;
+$muted: #8c9ba5;
+$slate: #5a6b76;
+$slate-2: #6a7a85;
+$slate-3: #4f6270;
+$deep-1: #13283a;
+$deep-2: #0e1a23;
+$deep-3: #0e1c26;
+
+$font-base: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+$font-display: 'Unbounded Variable', 'Unbounded', sans-serif;
+
+$ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+$ease-tide: cubic-bezier(0.65, 0, 0.25, 1);
+
+// Время, когда сплэш уезжает и начинают появляться элементы первого экрана
+$intro: 2.6s;
+
+$bp-mobile: 899px;
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin mono {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@mixin no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Появление при скролле (там, где поддерживается scroll-driven animations)
+@mixin card-in {
+  @supports (animation-timeline: view()) {
+    animation: card-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}

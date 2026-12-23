@@ -1,0 +1,69 @@
+.section {
+  position: relative;
+  padding: 120px 40px;
+
+  @include mobile {
+    padding: 64px 16px;
+  }
+}
+
+.dark {
+  background: $ink;
+  color: $fg;
+  --accent: #{$sky};
+  --text-dim: #{rgba($fg, 0.62)};
+}
+
+.light {
+  background: $mist;
+  color: $ink-2;
+  --accent: #{$sea};
+  --text-dim: #{$slate};
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 56px;
+
+  @include mobile {
+    display: block;
+    margin-bottom: 30px;
+  }
+}
+
+.label {
+  @include mono;
+  color: var(--accent);
+}
+
+.title {
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  margin-top: 16px;
+
+  em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  @include mobile {
+    font-size: 32px;
+  }
+}
+
+.text {
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-dim);
+
+  @include mobile {
+    margin-top: 14px;
+    font-size: 14px;
+  }
+}
